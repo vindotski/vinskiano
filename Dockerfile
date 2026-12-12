@@ -3,7 +3,7 @@
 # ---- base: Node + the pnpm version pinned in package.json -------------------
 # Build stages run on the build machine's own platform: the output (.output/) is plain
 # JavaScript, so a multi-platform release only emulates the small production stage.
-FROM --platform=$BUILDPLATFORM node:26.13.0-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072 AS base
+FROM --platform=$BUILDPLATFORM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS base
 ENV PNPM_HOME=/pnpm \
     PATH=/pnpm:$PATH \
     CI=true
@@ -29,7 +29,7 @@ FROM dev AS build
 RUN pnpm build
 
 # ---- production: Node running the Nitro server -------------------------------
-FROM node:26.13.0-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072 AS production
+FROM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS production
 # Debian's security fixes often land before the next Node image does: apply them here,
 # so the shipped image (the one Trivy scans) doesn't wait for one.
 # The server needs only node: drop the npm/npx the base image ships (less to patch or abuse).
